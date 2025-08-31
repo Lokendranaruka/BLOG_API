@@ -4,7 +4,7 @@ const connectDB =require("./DataBase/db");
 const authRoutes = require ('./Routes/authRoutes');
 const postRoutes = require("./Routes/postRoutes");
 const cors = require("cors");
-const mongoose = require("mongoose");
+
 
 
 // dotenv.config();
