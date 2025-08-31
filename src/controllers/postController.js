@@ -2,7 +2,7 @@ const post = require("../models/post");
 
 exports.createPost = async (req,res) => {
     try{
-        const post = await post.create({...req.body,author:req.id});
+        const post = await post.create({...req.body,user:req.id});
         res.status (201).json({message:error.message});
     }catch (error){
         res.status(500).json({message:error.message});
@@ -11,7 +11,7 @@ exports.createPost = async (req,res) => {
 
 exports.getAllPost = async (req,res) =>{
     try{
-        const post = await post.find().populate("author","username ","email");
+        const post = await post.find()({user:req.user.id});
         res.json(post);
     }catch (error){
         res.status(500).json({message:error.message});
@@ -20,7 +20,7 @@ exports.getAllPost = async (req,res) =>{
 
 exports.getmyPost = async (res,req)=>{
     try{
-        const post = await post.find({author:req.user.id});
+        const post = await post.find({user:req.user.id});
         res.json(post);
     }catch (error){
         res.status(500).json({message:error.message});
@@ -30,7 +30,7 @@ exports.getmyPost = async (res,req)=>{
 exports.updatePost = async (req,res) =>{
     try{
         const post = await post.findOneandUpdate({
-    _id:req.params.id, author:req.user.id},
+    _id:req.params.id, user:req.user.id},
         req.body ,
         {new : true}
     );
@@ -45,7 +45,7 @@ exports.updatePost = async (req,res) =>{
 
 exports.deletePost = async(req, res) => {
     try{
-        const post = await post.findOneandDelete({_id:req.params.id,author:req.user.id});
+        const post = await post.findOneandDelete({_id:req.params.id,user:req.user.id});
         if(!post) return res.status(404).json({message:"psot not found and unauthorized"});
         res.json({message:"post Deleted"});
     }catch (error){

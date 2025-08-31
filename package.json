@@ -4,6 +4,7 @@
   "description": "blog app",
   "main": "index.js",
   "scripts": {
+    "test": "npm run start ",
     "dev": "nodemon src/server.js"
   },
   "author": "Lokendra Singh Naruka",

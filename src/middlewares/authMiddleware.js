@@ -1,17 +1,21 @@
 const jwt = require('jsonwebtoken');
 
 
-const authMiddleware = (req,res) =>{
-    const token= req.headers["authorization"]?.split(" ")[1];
-    if(!token) return res.status(401).json({message:"NO token provided"});
-
+const authMiddleware = (req,res,next) =>{
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECERT);
-        req.user = decoded 
+        const authHeader= req.headers["authorization"];
+        if(!authHeader) return res.status(401).json({message:"NO token provided"});
+        
+        const token = jwt.verify(token, process.env.JWT_SECERT);
+        if(!token) return res.status(401).json({message:"Unauthorized:Token missing"});
+        req.user = decoded; 
+
         next();
-    }catch {
-        return res.status(403).json({message:'Invalid token'});
+    } catch (error) {
+        return res.status(401).json({message:'Invalid token'});
+
     }
+
 };
 
 module.exports = authMiddleware;
